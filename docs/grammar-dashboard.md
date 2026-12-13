@@ -149,7 +149,7 @@ Columns: `Route cells` reports `core/legacy/skip` cells from `route_reachability
 | `ini` | top-100 (#53) | mirror | ccore | Fresh, Recover, Incr, Ranges, ErrReuse | default | - | 23/0/0 | fresh | `9312633beff4` |
 | `janet` | tail | mirror | ccore | Fresh, Recover, Incr, Scanner, Ranges, ErrReuse | ordinary | - | 23/0/0 | fresh | `f40ad90d44e8` |
 | `java` | top-50 (#5) | T1 mirror | ccore | Fresh, Recover, Incr, Ranges, ErrReuse | ordinary | table-v1 | 23/0/0 | fresh | `612196e6bfb3` |
-| `javascript` | top-50 (#3) | T1 own | ccore | Fresh, Recover, Incr, Scanner, Ranges, Forest, ErrReuse | default | - | 23/0/0 | own | `9070c7af938b` |
+| `javascript` | top-50 (#3) | T1 own | ccore | Fresh, Recover, Incr, Scanner, Ranges, Forest, ErrReuse | default | - | 23/0/0 | own | `6fd1b7289b75` |
 | `jinja2` | top-100 (#84) | mirror | ccore | Fresh, Recover, Incr, Ranges, ErrReuse | ordinary | - | 17/0/6 | fresh | `2c0957369dc1` |
 | `jq` | tail | T2 own | ccore | Fresh, Recover, Incr, Ranges, ErrReuse | ordinary | - | 23/0/0 | own | `ff67586e35ec` |
 | `jsdoc` | top-100 (#58) | mirror | ccore | Fresh, Recover, Incr, Scanner, Ranges, ErrReuse | ordinary | - | 17/0/6 | fresh | `90eeca10e455` |

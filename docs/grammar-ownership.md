@@ -183,11 +183,11 @@ sources are:
 
 - [javascript_grammar.go](../grammargen/javascript_grammar.go) (`javascriptUpstreamGrammar`, emitted verbatim from pinned `tree-sitter-javascript` 0.25.0 `src/grammar.json`),
 - [typescript_grammar.go](../grammargen/typescript_grammar.go) (`typescriptUpstreamGrammar`, emitted verbatim from pinned `tree-sitter-typescript` 0.23.2 plus the `import_type` / variance / tuple-label / generic-tagged-template overlay),
-- [javascript_tablebuild.go](../grammargen/javascript_tablebuild.go) (`JavaScriptGrammar` and `TypeScriptGrammar`, setting `TableBuilderTreeSitter`, grammar versions, and ES2018 tagged-template invalid backslash escape support via `applyES2018TaggedTemplateEscapes`), and
+- [javascript_tablebuild.go](../grammargen/javascript_tablebuild.go) (`JavaScriptGrammar` and `TypeScriptGrammar`, setting `TableBuilderTreeSitter`, grammar versions, and ES2018 tagged-template invalid backslash escape support via `applyES2018TaggedTemplateEscapes`; JavaScript also accepts `using_declaration` as a `for_statement` initializer), and
 - [tsx_grammar.go](../grammargen/tsx_grammar.go) (`TSXGrammar`, which derives TSX from `TypeScriptGrammar` with four edits so any TypeScript fix reaches TSX with no second copy of the rules: rename to `tsx`, drop `type_assertion` from `expression`, insert `_jsx_element` after `primary_expression`, and update the two JSX/type-parameter conflicts).
 
 All three build tables with `internal/tablebuild` (`TableBuilderTreeSitter`),
-matching the tree-sitter v0.27.1 generator at ABI 15 (`javascript`: 1,879
+matching the tree-sitter v0.27.1 generator at ABI 15 (`javascript`: 1,883
 states, 264 symbols, 14 reserved-word sets of width 35; `typescript`: 5,984
 states, 385 symbols; `tsx`: 6,091 states, 402 symbols). Their canonical
 external scanners are [javascript_scanner.go](../grammars/runtime/javascript_scanner.go),
