@@ -2487,7 +2487,7 @@ jobs:
           done
           bash cgo_harness/docker/run_parity_in_docker.sh \
             "${contextual_args[@]}" --label ci-contextual-lookahead-javascript-original \
-            --run '^TestJavaScriptIssue1429CParity$|^TestJavaScriptContextualSuffixCParity$'
+            --run '^TestJavaScriptIssue1429CParity$|^TestJavaScriptContextualSuffixCParity$|^TestJavaScriptUsingForInitializerLockedC$'
 
       - name: Witnesses of superseded issues against locked C
         if: matrix.shard == 'witnesses'

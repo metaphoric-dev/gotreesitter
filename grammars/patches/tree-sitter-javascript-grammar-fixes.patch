@@ -29,3 +29,16 @@ index 7ca23ff..9e03298 100644
    },
  });
  
+diff --git a/grammar.js b/grammar.js
+index 9e03298..58232c4 100644
+--- a/grammar.js
++++ b/grammar.js
+@@ -376,7 +376,7 @@ module.exports = grammar({
+       'for',
+       '(',
+       choice(
+-        field('initializer', choice($.lexical_declaration, $.variable_declaration)),
++        field('initializer', choice($.lexical_declaration, $.variable_declaration, $.using_declaration)),
+         seq(field('initializer', $._expressions), ';'),
+         field('initializer', $.empty_statement),
+       ),

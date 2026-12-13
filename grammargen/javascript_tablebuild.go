@@ -5,14 +5,33 @@ import "fmt"
 // JavaScriptGrammar returns the canonical owned JavaScript grammar
 // (tree-sitter-javascript 0.25.0, grammars/languages.lock), built by
 // internal/tablebuild (TableBuilderTreeSitter) with ES2018 tagged-template
-// invalid backslash escape support (#1669 / tree-sitter-javascript#337).
+// invalid backslash escapes (#1669 / tree-sitter-javascript#337) and
+// using declarations in for statement initializers.
 func JavaScriptGrammar() *Grammar {
 	g := javascriptUpstreamGrammar()
 	g.TableBuilder = TableBuilderTreeSitter
 	// tree-sitter-javascript's tree-sitter.json, version 0.25.0.
 	g.Version = [3]uint8{0, 25, 0}
 	applyES2018TaggedTemplateEscapes(g)
+	applyJavaScriptUsingForInitializer(g)
 	return g
+}
+
+func applyJavaScriptUsingForInitializer(g *Grammar) {
+	for _, part := range g.Rules["for_statement"].Children {
+		if part.Kind != RuleChoice {
+			continue
+		}
+		for _, field := range part.Children {
+			if field.Kind != RuleField || field.Value != "initializer" || field.Children[0].Kind != RuleChoice {
+				continue
+			}
+			declarations := field.Children[0]
+			declarations.Children = append(declarations.Children, Sym("using_declaration"))
+			return
+		}
+	}
+	panic("javascript: for_statement has no declaration initializer choice")
 }
 
 // TypeScriptGrammar returns the canonical owned TypeScript grammar

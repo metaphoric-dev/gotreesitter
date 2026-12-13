@@ -61,7 +61,7 @@ var byLanguage = map[string]Spec{
 	},
 	"javascript": {
 		File:             "tree-sitter-javascript-jsx-text-ampersand.patch",
-		ExtraFile:        "tree-sitter-javascript-tagged-template-escapes.patch",
+		ExtraFile:        "tree-sitter-javascript-grammar-fixes.patch",
 		RegenerateParser: true,
 		GeneratorVersion: "0.27.1",
 	},

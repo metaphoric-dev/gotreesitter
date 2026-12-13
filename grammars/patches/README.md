@@ -52,14 +52,16 @@ only the scanner, and the oracle builds and the Go scanner's C-faithful mode
 follow it. Remove it when the pinned upstream scanner accepts the same text
 and passes the entity boundary tests.
 
-`tree-sitter-javascript-tagged-template-escapes.patch` adds ES2018
+`tree-sitter-javascript-grammar-fixes.patch` adds ES2018
 tagged-template invalid backslash escape support (`_tagged_template_string`,
 aliased to `template_string` in `call_expression`) to `grammar.js` for
 differential testing against the owned JavaScript Go DSL
-(`grammargen/javascript_tablebuild.go`). The C oracle regenerates
-`src/parser.c` with `tree-sitter 0.27.1` so both sides match
-`TableBuilderTreeSitter`. Remove it when pinned upstream `tree-sitter-javascript`
-resolves issue 337.
+(`grammargen/javascript_tablebuild.go`). It also accepts `using_declaration`
+in the `initializer` field of `for_statement`, including `await using` and
+multiple bindings. The C oracle regenerates `src/parser.c` with
+`tree-sitter 0.27.1` so both sides match `TableBuilderTreeSitter`. Remove
+the escape fix when pinned upstream resolves issue 337. Remove the initializer
+fix when pinned upstream parses these loop heads with the same fields.
 
 `tree-sitter-yaml-multiline-quoted-scalars.patch` repairs quoted scalar
 continuation and termination after a line break. It applies to the YAML commit
