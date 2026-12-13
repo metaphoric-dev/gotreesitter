@@ -90,6 +90,11 @@ headers accept a semicolon without a preceding simple statement. Remove this
 diff when the Go pin accepts empty initializers in all three headers and
 still requires an `if` condition.
 
+The final diff mirrors `tree-sitter/tree-sitter-go#209`. Consecutive empty
+labels can end a block or the final `switch` or `select` clause. Before
+another clause, the last label needs a statement or `;`. Remove this diff
+when the Go pin matches both cases.
+
 `tree-sitter-make-function-variables.patch` accepts bare variable references
 whose names also name builtin functions, such as `$(file)`, `${dir}` and
 `$(foreach file,files,$(file))`. It aliases the existing function-name tokens
