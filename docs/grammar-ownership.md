@@ -140,6 +140,10 @@ mirrored in the C oracle:
 - [Empty initializers](../grammars/patches/tree-sitter-go-upstream-grammar-fixes.patch)
   permit `if ; x {}` and `switch ; v.(type) {}` without creating an
   `initializer` field (`tree-sitter/tree-sitter-go#205`).
+- [Nested empty labels](../grammars/patches/tree-sitter-go-upstream-grammar-fixes.patch)
+  can end a block or the final clause of a `switch` or `select`. Before another
+  clause, the last label needs a statement or `;`
+  (`tree-sitter/tree-sitter-go#209`).
 
 The shipped blob is built from that text by `internal/tablebuild`, the port of
 the tree-sitter generator's table builder (release v0.27.1), through the recipe

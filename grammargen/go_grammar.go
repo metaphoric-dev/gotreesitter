@@ -8,6 +8,7 @@ func GoGrammar() *Grammar {
 	applyGoMethodTypeParameters(g)
 	applyGoConstGroupTerminators(g, goTerminator(false))
 	applyGoEmptyInitializers(g)
+	applyGoNestedEmptyLabels(g, goTerminator(false))
 	return g
 }
 
@@ -2735,6 +2736,7 @@ func GoCoreGrammar() *Grammar {
 	applyGoMethodTypeParameters(g)
 	applyGoConstGroupTerminators(g, goTerminator(true))
 	applyGoEmptyInitializers(g)
+	applyGoNestedEmptyLabels(g, goTerminator(true))
 	return g
 }
 

@@ -110,6 +110,8 @@ func applyImportGrammarPostShapeHints(g *Grammar) {
 		return
 	}
 	switch g.Name {
+	case "go":
+		useGoRecursiveStatementPrefix(g)
 	case "perl":
 		if _, ok := g.Rules["heredoc_content"]; ok {
 			// Perl models heredoc bodies as grammar extras that start and end in
