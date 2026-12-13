@@ -111,10 +111,7 @@ func applyImportGrammarPostShapeHints(g *Grammar) {
 	}
 	switch g.Name {
 	case "go":
-		const list = "_terminated_statements"
-		if repeat := g.Rules[list]; repeat != nil && repeat.Kind == RuleRepeat1 {
-			g.Rules[list] = Seq(Optional(Sym(list)), repeat.Children[0])
-		}
+		useGoRecursiveStatementPrefix(g)
 	case "perl":
 		if _, ok := g.Rules["heredoc_content"]; ok {
 			// Perl models heredoc bodies as grammar extras that start and end in

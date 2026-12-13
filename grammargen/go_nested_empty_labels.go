@@ -2,6 +2,13 @@ package grammargen
 
 import "slices"
 
+func useGoRecursiveStatementPrefix(g *Grammar) {
+	const list = "_terminated_statements"
+	if repeat := g.Rules[list]; repeat != nil && repeat.Kind == RuleRepeat1 {
+		g.Rules[list] = Seq(Optional(Sym(list)), repeat.Children[0])
+	}
+}
+
 func applyGoNestedEmptyLabels(g *Grammar, terminator *Rule) {
 	insertBefore := func(anchor, name string, rule *Rule) {
 		index := slices.Index(g.RuleOrder, anchor)
@@ -14,6 +21,9 @@ func applyGoNestedEmptyLabels(g *Grammar, terminator *Rule) {
 
 	emptyLabel := Alias(Sym("empty_labeled_statement"), "labeled_statement", true)
 	insertBefore("statement_list", "_terminated_statements", Repeat1(Seq(Sym("_statement"), terminator)))
+	if g.TableBuilder != TableBuilderTreeSitter {
+		useGoRecursiveStatementPrefix(g)
+	}
 	g.Define("statement_list", Choice(
 		Seq(Sym("_terminated_statements"), Optional(Choice(Sym("_statement"), emptyLabel))),
 		Sym("_statement"),
