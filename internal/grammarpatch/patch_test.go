@@ -18,7 +18,7 @@ func TestLookup(t *testing.T) {
 		{name: "disassembly", wantFile: "tree-sitter-disassembly-scanner-state.patch", wantRegenerate: true, wantGenerator: "0.27.1", wantOK: true},
 		{name: "earthfile", wantFile: "tree-sitter-earthfile-scanner-fixes.patch", wantOK: true},
 		{name: "fish", wantFile: "tree-sitter-fish-no-word-token.patch", wantRegenerate: true, wantGenerator: "0.27.1", wantOK: true},
-		{name: "javascript", wantFile: "tree-sitter-javascript-jsx-text-ampersand.patch", wantExtra: "tree-sitter-javascript-tagged-template-escapes.patch", wantRegenerate: true, wantGenerator: "0.27.1", wantOK: true},
+		{name: "javascript", wantFile: "tree-sitter-javascript-jsx-text-ampersand.patch", wantExtra: "tree-sitter-javascript-grammar-fixes.patch", wantRegenerate: true, wantGenerator: "0.27.1", wantOK: true},
 		{name: "jsonnet", wantFile: "tree-sitter-jsonnet-scanner-state.patch", wantRegenerate: true, wantGenerator: "0.27.1", wantOK: true},
 		{name: "make", wantFile: "tree-sitter-make-function-variables.patch", wantRegenerate: true, wantGenerator: "0.24.7", wantOK: true},
 		{name: "nickel", wantFile: "tree-sitter-nickel-scanner-safety.patch", wantOK: true},

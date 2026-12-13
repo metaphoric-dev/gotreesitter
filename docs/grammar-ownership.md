@@ -196,7 +196,7 @@ external scanners are [javascript_scanner.go](../grammars/runtime/javascript_sca
 
 The equivalent pinned C overlays for differential testing live in
 [tree-sitter-javascript-jsx-text-ampersand.patch](../grammars/patches/tree-sitter-javascript-jsx-text-ampersand.patch),
-[tree-sitter-javascript-tagged-template-escapes.patch](../grammars/patches/tree-sitter-javascript-tagged-template-escapes.patch),
+[tree-sitter-javascript-grammar-fixes.patch](../grammars/patches/tree-sitter-javascript-grammar-fixes.patch),
 [tree-sitter-typescript-import-type.patch](../grammars/patches/tree-sitter-typescript-import-type.patch),
 and [tree-sitter-tsx-jsx-text-ampersand.patch](../grammars/patches/tree-sitter-tsx-jsx-text-ampersand.patch).
 

@@ -729,7 +729,7 @@ done
 javascript_repo=/tmp/grammar_parity/javascript
 for javascript_patch in \
   /workspace/grammars/patches/tree-sitter-javascript-jsx-text-ampersand.patch \
-  /workspace/grammars/patches/tree-sitter-javascript-tagged-template-escapes.patch; do
+  /workspace/grammars/patches/tree-sitter-javascript-grammar-fixes.patch; do
   if ! git -C \"\$javascript_repo\" apply --reverse --check \"\$javascript_patch\" >/dev/null 2>&1; then
     git -C \"\$javascript_repo\" apply --check \"\$javascript_patch\"
     git -C \"\$javascript_repo\" apply \"\$javascript_patch\"

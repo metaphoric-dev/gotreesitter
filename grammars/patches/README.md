@@ -52,7 +52,7 @@ only the scanner, and the oracle builds and the Go scanner's C-faithful mode
 follow it. Remove it when the pinned upstream scanner accepts the same text
 and passes the entity boundary tests.
 
-`tree-sitter-javascript-tagged-template-escapes.patch` adds ES2018
+`tree-sitter-javascript-grammar-fixes.patch` adds ES2018
 tagged-template invalid backslash escape support (`_tagged_template_string`,
 aliased to `template_string` in `call_expression`) to `grammar.js` for
 differential testing against the owned JavaScript Go DSL
